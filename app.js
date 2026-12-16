@@ -89,7 +89,7 @@ function rbp(){const e=$('#rbp');const names=['Maria in Orlando','Carlos in Tamp
 
 /* ---- stories ---- */
 let storyT=null;function storyStop(){clearInterval(storyT)}
-function openStory(h){const p=P(h);const frames=[...p.imgs.slice(0,2),...TESTI.slice(0,3).map(t=>'https://mayorgacoffee.com/cdn/shop/files/preview_images/'+t[0]),p.imgs[2]||p.imgs[0]].filter(Boolean);
+function openStory(h){const p=P(h);const frames=[...p.imgs.slice(0,2),...TESTI.slice(0,3).map(t=>t[0]),p.imgs[2]||p.imgs[0]].filter(Boolean);
  const caps=['Meet '+p.t,'Fresh roasted in Miami','Customer love','Café de olla, anyone?','Real farmers, real flavor','Made for your morning'];let i=0,t0=0;const el=$('#story');
  el.innerHTML=`<div class="sc"><div class="sbars">${frames.map(()=>'<i><b></b></i>').join('')}</div><button class="sx" data-act="close">×</button><div class="nv p"></div><div class="nv n"></div><div class="cap"><div class="head" style="font-size:26px;color:#fff">${p.t}</div><div id="scap"></div></div><div class="sb"><img src="${imgOf(p)}" alt=""><b>${p.t}<br><span style="font-weight:600">${money(p.price)}</span></b><button class="btn" data-quick="${p.h}">Add to cart</button><button class="btn ghost" data-quick="${p.h}" style="background:#fff">Buy now</button></div></div>`;
  const sc=$('.sc',el),bars=$$('.sbars b',el);const show=n=>{i=(n+frames.length)%frames.length;sc.style.backgroundImage=`url(${frames[i]})`;sc.style.backgroundColor=i<2?'#d9ceb5':'#111';$('#scap',el).textContent=caps[i]||'';bars.forEach((b,k)=>b.style.width=k<i?'100%':'0');t0=Date.now()};
@@ -115,7 +115,8 @@ $('#qm').addEventListener('click',e=>e.stopPropagation());
 window.initHome=function(){document.body.dataset.pg='home';$$('[data-list]').forEach(fill);
  const hero=$('#hero'),sl=$('.slides',hero),dots=$$('.dots i',hero);let i=0;const go=n=>{i=(n+dots.length)%dots.length;sl.style.transform=`translateX(-${i*100}%)`;dots.forEach((d,k)=>d.classList.toggle('on',k===i))};dots.forEach((d,k)=>d.onclick=()=>go(k));go(0);setInterval(()=>go(i+1),5500);
  railDots($('#best'),$('#bestdots'));
- $('#brew').innerHTML=[...TESTI,...TESTI].map(([th,q,h],k)=>{const p=P(h);return `<div class="rv"><div class="v" style="background-image:url(https://mayorgacoffee.com/cdn/shop/files/preview_images/${th})" data-story="${h}"></div><q>“${q}”</q><div class="mini"><img src="${imgOf(p)}" alt=""><div><b>${p.t}</b>${money(pricing(p,'12oz'))}</div><button class="btn" data-quick="${h}">+ Add</button></div></div>`}).join('');
+ $('#brew').innerHTML=[...TESTI,...TESTI].map(([th,q,h])=>{const p=P(h),long=q.length>42;return `<div class="rv"><div class="v" style="background-image:url(${th})" data-story="${h}"></div><q>${long?q.slice(0,44)+'… <u style="font-size:12px;float:right">Read more</u>':q}</q><div style="font-size:12px;color:#8a6a5c;padding:4px">1 Products Featured</div><div class="mini"><img src="${imgOf(p)}" alt=""><div><b>${p.t}</b>${money(pricing(p,'12oz'))}</div><button class="btn" data-quick="${h}">+ Add</button></div></div>`}).join('');
+ railDots($('#spec'),$('#specdots'));
  const br=$('#brew');br.addEventListener('scroll',()=>{const half=br.scrollWidth/2;if(br.scrollLeft>=half)br.scrollLeft-=half},{passive:true});
  $('#napv').onclick=()=>toast('Video plays on the live site');}
 
